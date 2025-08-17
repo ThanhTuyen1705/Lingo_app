@@ -1,0 +1,62 @@
+<!doctype html>
+<html>
+  <head>
+    <title><%= productName %></title>
+
+    <meta charset="utf-8" />
+    <meta name="description" content="<%= productDescription %>" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="msapplication-tap-highlight" content="no" />
+    <meta
+      name="viewport"
+      content="user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1, width=device-width<% if (ctx.mode.cordova || ctx.mode.capacitor) { %>, viewport-fit=cover<% } %>"
+    />
+
+    <link rel="icon" href="/favicon.png" type="image/png" />
+  </head>
+  <body>
+    <!-- ResizeObserver error suppression - must be first script -->
+    <script>
+      ;(function () {
+        // Immediate ResizeObserver error suppression
+        const originalError = console.error
+        console.error = function (...args) {
+          if (
+            args[0] &&
+            typeof args[0] === 'string' &&
+            args[0].includes('ResizeObserver loop completed with undelivered notifications')
+          ) {
+            return // Suppress this specific error
+          }
+          originalError.apply(console, args)
+        }
+
+        // Suppress error events
+        window.addEventListener(
+          'error',
+          function (e) {
+            if (e.message && e.message.includes('ResizeObserver loop completed')) {
+              e.preventDefault()
+              e.stopPropagation()
+              return false
+            }
+          },
+          true,
+        )
+
+        // Prevent unhandled rejections
+        window.addEventListener(
+          'unhandledrejection',
+          function (e) {
+            if (e.reason && e.reason.message && e.reason.message.includes('ResizeObserver')) {
+              e.preventDefault()
+              return false
+            }
+          },
+          true,
+        )
+      })()
+    </script>
+    <!-- quasar:entry-point -->
+  </body>
+</html>
